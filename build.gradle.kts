@@ -1,11 +1,11 @@
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
-    kotlin("jvm").version(libs.versions.kotlin)
+    kotlin("jvm").version(managed.versions.kotlin)
 
-    alias(libs.plugins.graphql)
+    alias(managed.plugins.graphql)
 
-    alias(libs.plugins.tms.jarBundling)
+    alias(managed.plugins.tms.jarBundling)
 
     application
 }
@@ -26,32 +26,33 @@ repositories {
 }
 
 dependencies {
-    implementation(libs.bundles.ktorClient)
-    implementation(libs.bundles.ktorServer)
-    implementation(libs.bundles.jackson)
-    implementation(libs.bundles.logback)
-    implementation(libs.bundles.graphql)
+    implementation(managed.bundles.ktorClient)
+    implementation(managed.bundles.ktorServer)
+    implementation(managed.bundles.jackson)
+    implementation(managed.bundles.logback)
 
-    implementation(libs.caffeine)
-    implementation(libs.kotlinLogging)
-    implementation(libs.kotlinx.coroutines)
-    implementation(libs.ktor.server.cors)
-    implementation(libs.ktor.server.defaultHeaders)
-    implementation(libs.ktor.serialization.jackson)
-    implementation(libs.tms.ktorTokenSupport.entraId.fetcher)
-    implementation(libs.tms.ktorTokenSupport.userToken.verification)
-    implementation(libs.tms.ktorTokenSupport.userToken.exchange)
-    implementation(libs.tms.commonLib.metrics)
-    implementation(libs.tms.commonLib.teamLogger)
-    implementation(libs.tms.commonLib.utils)
-    implementation(libs.prometheus)
+    implementation(libs.graphql.client)
+    implementation(libs.graphql.ktorClient)
+    implementation(managed.caffeine)
+    implementation(managed.kotlinLogging)
+    implementation(managed.kotlinx.coroutines)
+    implementation(managed.ktor.server.cors)
+    implementation(managed.ktor.server.defaultHeaders)
+    implementation(managed.ktor.serialization.jackson)
+    implementation(managed.tms.ktorTokenSupport.entraId.fetcher)
+    implementation(managed.tms.ktorTokenSupport.userToken.verification)
+    implementation(managed.tms.ktorTokenSupport.userToken.exchange)
+    implementation(managed.tms.commonLib.metrics)
+    implementation(managed.tms.commonLib.teamLogger)
+    implementation(managed.tms.commonLib.utils)
+    implementation(managed.prometheus.metricsCore)
 
-    testImplementation(libs.bundles.junit)
-    testImplementation(libs.bundles.kotest)
-    testImplementation(libs.mockk)
-    testImplementation(libs.ktor.test.clientMock)
-    testImplementation(libs.ktor.test.server)
-    testImplementation(libs.tms.ktorTokenSupport.userToken.verificationMock)
+    testImplementation(managed.bundles.junit)
+    testImplementation(managed.bundles.kotest)
+    testImplementation(managed.mockk)
+    testImplementation(managed.ktor.test.clientMock)
+    testImplementation(managed.ktor.test.server)
+    testImplementation(managed.tms.ktorTokenSupport.userToken.verificationMock)
 }
 
 application {
