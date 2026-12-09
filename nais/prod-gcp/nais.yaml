@@ -10,10 +10,10 @@ spec:
   port: 8080
   liveness:
     path: /tms-personopplysninger-api/internal/isalive
-    initialDelay: 10
+    initialDelay: 15
   readiness:
     path: /tms-personopplysninger-api/internal/isready
-    initialDelay: 10
+    initialDelay: 15
   prometheus:
     enabled: true
     path: /tms-personopplysninger-api/metrics
