@@ -35,8 +35,8 @@ spec:
   accessPolicy:
     inbound:
       rules:
-        - application: personopplysninger
-        - application: personopplysninger-staging
+        - application: tms-personopplysninger-frontend
+        - application: tms-personopplysninger-frontend-staging
     outbound:
       external:
         - host: pdl-mottak.dev-fss-pub.nais.io
